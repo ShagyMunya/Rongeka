@@ -1,0 +1,3 @@
+export function forecast(income,expenses,goals){const surplus=income-expenses;let elapsed=0;return goals.map(g=>{const remaining=Math.max(0,g.target-g.saved);const start=elapsed;if(remaining>0)elapsed=surplus>0?elapsed+remaining/surplus:Infinity;return {...g,remaining,start,end:elapsed};});}
+export function allocate(cash,reserve,goals){let available=Math.max(0,cash-reserve);return goals.map(g=>{const amount=Math.min(available,Math.max(0,g.target-g.saved));available-=amount;return {...g,amount};});}
+export function milestone(months,now=new Date()){if(!Number.isFinite(months))return 'Unfunded';const d=new Date(now.getFullYear(),now.getMonth()+Math.ceil(months),1);return d.toISOString().slice(0,10);}
