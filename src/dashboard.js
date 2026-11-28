@@ -17,8 +17,8 @@ function chart(series,days,money,limit,forecast=false){
 export function weeklyNet(daily){const result=[];for(let i=0;i<daily.length;i+=7){const end=daily[Math.min(i+6,daily.length-1)];result.push({week:result.length+1,value:end.income-end.expense})}return result}
 function weeklyChart(daily,money){
  const data=weeklyNet(daily),w=340,h=118,l=31,r=12,t=9,b=18;
- const vals=data.map(p=>p.value),peak=Math.max(1,...vals.map(Math.abs)),step=Math.pow(10,Math.floor(Math.log10(peak)))/2;
- const low=Math.min(0,Math.floor(Math.min(0,...vals)/step)*step),high=Math.max(step,Math.ceil(Math.max(0,...vals)/step)*step);
+ const vals=data.map(p=>p.value),minimum=Math.min(0,...vals),maximum=Math.max(0,...vals),raw=Math.max(1,(maximum-minimum)*1.15/4),magnitude=10**Math.floor(Math.log10(raw));const step=([1,2,2.5,5,10].find(v=>v*magnitude>=raw)||10)*magnitude;
+ const low=Math.floor(minimum/step)*step,high=Math.max(low+4*step,Math.ceil(maximum/step)*step,0);
  const x=i=>l+i/Math.max(1,data.length-1)*(w-l-r),y=v=>t+(high-v)/(high-low)*(h-t-b);
  const grid=Array.from({length:5},(_,i)=>{const v=low+(high-low)*i/4;return '<line x1="'+l+'" x2="'+(w-r)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="var(--line-theme)"/><text x="'+(l-6)+'" y="'+(y(v)+3)+'" text-anchor="end">'+esc(v.toLocaleString(undefined,{maximumFractionDigits:1}))+'</text>'}).join('');
  const coords=data.map((p,i)=>[x(i),y(p.value)]);const path=coords.length?'M'+coords[0].join(',')+coords.slice(1).map((p,i)=>{const prev=coords[i],mid=(prev[0]+p[0])/2;return ' C'+mid+','+prev[1]+' '+mid+','+p[1]+' '+p.join(',')}).join(''):'';
