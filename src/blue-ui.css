@@ -233,3 +233,77 @@ main section.premium-dashboard,main section.payment-inbox{background:transparent
 .payment-pending-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px}
 .payment-pending-head h3{margin:0;font-size:17px;font-weight:750}
 .payment-inbox .payment-pending-head button{padding:6px 0;background:transparent!important;color:var(--accent)!important;font-size:12px;font-weight:650}
+
+/* Screen proportions measured from the approved reference at 390 CSS pixels. */
+:root[data-accent=ocean][data-theme=light]{--canvas:#f5f7fc;--panel:#fafbff;--panel-alt:#e9edf7;--line-theme:#e8ecf5;--text-theme:#0c1531;--secondary-theme:#354867;--accent:#075cf5;--accent-soft:#dbe8ff;--wa-bg:#f5f7fc;--wa-head:#f5f7fc;--wa-in:#e8ecf5;--wa-out:#065cf1;--wa-muted:#354867;--wa-border:#e9edf5}
+.app-shell .content-scroll main{padding-inline:18px}
+.app-shell .topbar #page-title{font-size:25px;font-weight:750;letter-spacing:-.8px}
+.premium-dashboard .premium-balance{padding:20px 25px 18px;min-height:0}
+.premium-dashboard .premium-balance-top{font-size:14px}
+.premium-dashboard .premium-balance-top .dash-icon{width:44px;height:44px;border-radius:12px;background:#ffffff35;position:absolute;right:18px;top:16px}
+.premium-dashboard .premium-balance strong{font-size:34px;letter-spacing:-.6px;line-height:1.12;margin:6px 0 22px}
+.premium-dashboard .premium-balance-bottom{column-gap:20px;row-gap:2px}
+.premium-dashboard .premium-balance-bottom span{font-size:13px}
+.premium-dashboard .premium-balance-bottom b{font-size:19px;font-weight:650;line-height:1.1;margin-top:7px}
+.premium-dashboard .balance-unallocated{display:none}
+.premium-dashboard .premium-balance:after{width:280px;height:225px;bottom:-93px;right:-75px;transform:rotate(-34deg);border-radius:48%;background:linear-gradient(145deg,#ffffff0b,#ffffff02);box-shadow:0 0 0 25px #ffffff05}
+:root[data-accent=ocean] .premium-dashboard .premium-balance{background:linear-gradient(35deg,#052c9e 0%,#0759e4 70%,#168bff 100%)!important}
+.premium-dashboard .dash-card{padding:14px 16px;border-radius:16px;box-shadow:0 3px 12px #193d7d08}
+.premium-dashboard .dash-card-head h3{font-size:15px;font-weight:700;letter-spacing:-.15px}
+.premium-dashboard .dash-card-head h3 svg{color:var(--text-theme);stroke-width:2.1}
+.premium-dashboard .weekly-chart{max-height:none;margin:6px 0 0}
+.premium-dashboard .weekly-chart text{font-size:11px;font-weight:600}
+.premium-dashboard .dash-period{font-size:12px;font-weight:600}
+.premium-dashboard .premium-budget .dash-track{margin:9px 0 7px}
+.premium-dashboard .premium-budget .dash-status.green:before{content:'';width:9px;height:9px;border-radius:50%;background:#198443;display:inline-block;margin-right:6px}
+.premium-dashboard .premium-budget .dash-amount-row{font-size:12px}
+.premium-dashboard .dash-quick{gap:12px}
+.premium-dashboard .dash-quick button{font-size:14px;font-weight:650}
+.premium-dashboard .dash-quick button svg{width:23px;height:23px}
+.app-shell .mobile-tabs button{font-size:10.5px;font-weight:600;gap:3px}
+.app-shell .mobile-tabs button.selected{font-weight:700}
+.app-shell .mobile-tabs button svg{width:24px;height:24px}
+.payment-inbox .payment-review{padding:12px 13px;border-radius:15px}
+.payment-inbox .payment-row[role=button]{min-height:58px}
+.payment-inbox .payment-copy b{font-size:14px;font-weight:700}
+.payment-inbox .payment-copy small{font-size:12px;line-height:1.2}
+.payment-inbox .payment-tag{background:#d0e4ff;font-size:10px;color:#0758e3;font-weight:650}
+:root[data-theme=dark] .payment-inbox .payment-tag{background:var(--accent-soft);color:var(--accent)}
+.payment-inbox .payment-avatar{width:40px;height:40px}
+.payment-inbox .payment-row strong{font-size:15px;font-weight:700}
+.wa-coach .wa-mode{display:none}
+.wa-coach.wa-online .wa-mode{display:flex}
+.wa-coach .wa-room-actions button{color:var(--accent)}
+.wa-coach .wa-room-name b{font-weight:700}
+.wa-coach .wa-room-name small{font-size:10px;white-space:normal}
+.wa-coach .wa-history{padding:14px 14px 12px}
+.wa-coach .wa-message-row.assistant .wa-bubble{max-width:calc(100% - 64px);font-size:14px}
+.wa-coach .wa-message-row.user .wa-bubble{max-width:80%;font-size:14px}
+.wa-coach .wa-message-text{font-size:14px;line-height:1.4}
+.wa-coach .wa-bubble{padding:11px 14px;border-radius:16px}
+.wa-coach .wa-message-meta{font-size:10px}
+.wa-coach .wa-composer-area{background:var(--wa-head);padding:6px 12px}
+.wa-coach form.wa-composer textarea{font-size:14px;min-height:42px;resize:none}
+.wa-coach button.wa-send-button{width:43px;height:43px}
+@media(max-width:800px){
+ .app-shell[data-active-page=overview] .topbar{min-height:52px;padding:8px 20px}
+ .app-shell .topbar #page-title{font-size:25px}
+ .app-shell[data-active-page=overview] .content-scroll main{padding-top:3px}
+ .premium-dashboard .dash-heading{margin:0 0 12px}
+ .premium-dashboard .dash-heading h2{font-size:18px;font-weight:700}
+ .premium-dashboard .dash-heading p{font-size:13px;letter-spacing:-.15px}
+ .premium-dashboard .premium-hero{margin-bottom:10px}
+ .premium-dashboard .dash-grid{gap:10px}
+ .premium-dashboard .premium-balance{padding:19px 24px 21px}
+ .premium-dashboard .premium-balance strong{font-size:34px}
+ .premium-dashboard .dash-card{padding:13px 15px}
+ .premium-dashboard .premium-budget{padding:12px 15px 14px}
+ .premium-dashboard .dash-quick button{min-height:46px}
+ .payment-inbox h2{font-size:25px;font-weight:750;letter-spacing:-.6px}
+ .payment-inbox>.payment-actions{margin-bottom:22px}
+ .payment-inbox .payment-review{margin-bottom:8px}
+ .wa-coach .wa-room-head{min-height:58px;padding:8px 14px}
+ .wa-coach .wa-room-identity{gap:9px}
+ .wa-coach .wa-room-name b{font-size:15px}
+ .wa-coach .wa-room-name small{font-size:10px}
+}
