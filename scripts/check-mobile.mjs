@@ -13,6 +13,8 @@ try{
  await page.locator('.app-shell').waitFor({state:'visible',timeout:10000});
  await page.locator('.brand-splash').waitFor({state:'hidden'});
  await page.locator('.premium-balance').waitFor({state:'visible'});
+ await page.locator('.weekly-chart').waitFor({state:'visible'});
+ assert.equal(await page.locator('.app-footer .approved-footer-badge').count(),1);
  assert.equal(await page.locator('html').getAttribute('data-accent'),'ocean');
  assert.equal(await page.locator('.app-footer img').evaluate(async img=>{await img.decode();return img.naturalWidth>0}),true);
  await mkdir('mobile-screenshots',{recursive:true});
