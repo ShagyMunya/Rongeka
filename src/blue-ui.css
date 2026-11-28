@@ -307,3 +307,9 @@ main section.premium-dashboard,main section.payment-inbox{background:transparent
  .wa-coach .wa-room-name b{font-size:15px}
  .wa-coach .wa-room-name small{font-size:10px}
 }
+
+/* AI Help replaces the old chat icon with the blue Ask AI sparkles. */
+.app-shell .mobile-tabs button[data-nav=coach] svg,.app-shell .mobile-tabs button.selected[data-nav=coach] svg{fill:none;stroke:var(--accent);stroke-width:1.8}
+.dash-quick [data-go=coach] svg,.dash-coach-icon svg{fill:none;stroke:var(--accent)}
+.wa-coach .wa-coach-avatar{background:linear-gradient(145deg,#1489ff,#0752d7);color:white}
+.wa-coach .wa-coach-avatar svg{fill:none;stroke:white;stroke-width:1.7}
