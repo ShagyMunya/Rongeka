@@ -1,5 +1,6 @@
-const KEY='rongeka-preferences-v1';
-const defaults={theme:'system',accent:'forest',wallpaper:'plain',density:'comfortable',textSize:'standard',name:'',pinned:[]};
+import {poweredBy} from './branding.js';
+const KEY='rongeka-preferences-v2';
+const defaults={theme:'system',accent:'ocean',wallpaper:'plain',density:'comfortable',textSize:'standard',name:'',pinned:[]};
 const choices={theme:['system','light','dark'],accent:['forest','emerald','ocean','violet'],wallpaper:['plain','dots','grid'],density:['comfortable','compact'],textSize:['standard','large']};
 const pages=['overview','budget','goals','tasks','transactions','inbox','projects','habits','business','coach'];
 export function normalizePreferences(raw={}){
@@ -8,7 +9,7 @@ export function normalizePreferences(raw={}){
  if(Array.isArray(raw?.pinned))p.pinned=[...new Set(raw.pinned.filter(x=>pages.includes(x)))];
  return p;
 }
-export function readPreferences(){try{return normalizePreferences(JSON.parse(localStorage.getItem(KEY)))}catch{return normalizePreferences()}}
+export function readPreferences(){try{const current=localStorage.getItem(KEY);if(current)return normalizePreferences(JSON.parse(current));const legacy=JSON.parse(localStorage.getItem('rongeka-preferences-v1'));return normalizePreferences({...legacy,accent:'ocean'})}catch{return normalizePreferences()}}
 export function applyPreferences(p=readPreferences()){
  const root=document.documentElement;root.dataset.theme=p.theme==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):p.theme;
  for(const key of ['accent','wallpaper','density','textSize'])root.dataset[key]=p[key];
@@ -20,7 +21,7 @@ export function mountPreferences(container){
  const p=readPreferences(),section=document.createElement('div');section.className='prefs';
  const row=(key,title,description,options)=>'<div class="pref-row"><div><b>'+title+'</b><small>'+description+'</small></div><select data-pref="'+key+'" aria-label="'+title+'">'+options.map(([v,l])=>'<option value="'+v+'">'+l+'</option>').join('')+'</select></div>';
  section.innerHTML='<h2>Settings</h2><div class="pref-profile"><div class="pref-avatar">R</div><div><b>Personal workspace</b><small>Local profile · stored on this device</small></div></div><div class="pref-row"><div><b>Display name</b><small>Personalize your workspace</small></div><input data-pref="name" maxlength="50" placeholder="Your name" aria-label="Display name"></div><h3>Appearance</h3>'+row('theme','Theme','Use light, dark or your device setting',[['system','System default'],['light','Light'],['dark','Dark']])+row('accent','Accent color','Change navigation and primary actions',[['forest','Forest green'],['emerald','Emerald'],['ocean','Ocean blue'],['violet','Violet']])+row('wallpaper','Workspace wallpaper','Choose a subtle background pattern',[['plain','Plain'],['dots','Dotted'],['grid','Grid']])+row('density','Layout density','Adjust spacing in your navigation and dashboard',[['comfortable','Comfortable'],['compact','Compact']])+row('textSize','Text size','Increase reading size',[['standard','Standard'],['large','Large']])+'<h3>Favorites</h3><p>Pin your most-used modules to the top of your navigation.</p><div class="pref-pins"></div><button type="button" class="pref-reset">Reset personalization</button><p class="pref-feedback" role="status"></p>';
- container.prepend(section);
+ container.prepend(section);container.append(poweredBy());
  const names={overview:'Overview',budget:'Budget',goals:'Savings goals',tasks:'Tasks & reminders',transactions:'Transactions',inbox:'Transaction inbox',projects:'Projects',habits:'Daily habits',business:'Business',coach:'Rongeka Coach'};
  section.querySelector('.pref-pins').innerHTML=pages.map(id=>'<label><input type="checkbox" data-pin="'+id+'"> '+names[id]+'</label>').join('');
  const feedback=section.querySelector('.pref-feedback');
