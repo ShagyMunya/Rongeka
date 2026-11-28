@@ -4,12 +4,12 @@ const normalize=v=>String(v??'').trim().replace(/\s+/g,' ');
 const currency=v=>String(v||'').toUpperCase().replace(/^US\$$/,'USD').replace(/^ZWG$/,'ZWG').replace(/^ZIG$/,'ZWG');
 export function parsePayment(message,{source='Manual import',date=localDate(),currencyHint=''}={}){
  const raw=normalize(message);
- if(!raw||raw.length>5000||/\b(?:otp|one.time password|verification code|security code|password|pin code|failed|declined|pending|reversed|reversal|cancelled|canceled|unsuccessful|request(?:ed)? payment|payment request|awaiting|scheduled|will receive|not received)\b/i.test(raw))return null;
+ if(!raw||raw.length>5000||/\b(?:otp|one.time password|verification code|security code|password|pin code|failed|declined|pending|reversed|reversal|cancelled|canceled|unsuccessful|request(?:ed)? payment|payment request|received a request|received a payment request|awaiting|scheduled|will receive|not received)\b/i.test(raw))return null;
  const incoming=/\b(?:received|credited|credit alert|deposit(?:ed)?|money in|paid to you|incoming payment)\b/i.test(raw),outgoing=/\b(?:debited|sent|withdrawn|withdrawal|paid|payment to|purchase|money out|transfer(?:red)? to)\b/i.test(raw.replace(/paid to you/ig,''));
  if(!incoming&&!outgoing)return null;
  // Discard balance/fee suffixes before extracting the transaction amount.
  const segment=raw.split(/\b(?:available balance|new balance|balance|transaction fee|fee|charges)\s*[:=]?/i)[0];
- const amounts=[...segment.matchAll(/(?:\b(USD|ZWG|ZiG|ZAR|EUR|GBP|KES|ZWL|BWP)\s*|(?:US\$|\$)\s*)(\d+(?:,\d{3})*(?:\.\d{1,2})?)(?![\d.,])/gi)];
+ const amounts=[...segment.matchAll(/(?:\b(USD|ZWG|ZiG|ZAR|EUR|GBP|KES|ZWL|BWP)\s*|(?:US\$|\$)\s*)(\d+(?:,\d{3})*(?:\.\d{1,2})?)(?!\d|[.,]\d)/gi)];
  const suffix=[...segment.matchAll(/(?<![\d.,])(\d+(?:,\d{3})*(?:\.\d{1,2})?)\s*(USD|ZWG|ZiG|ZAR|EUR|GBP|KES|ZWL|BWP)\b/gi)];
  const tokens=[...amounts.map(m=>({amount:Number(m[2].replace(/,/g,'')),currency:currency(m[1]||(/US\$/i.test(m[0])?'USD':currencyHint))})),...suffix.map(m=>({amount:Number(m[1].replace(/,/g,'')),currency:currency(m[2])}))];
  const unique=[...new Map(tokens.map(t=>[t.currency+':'+t.amount,t])).values()];if(unique.length!==1||!Number.isFinite(unique[0].amount)||unique[0].amount<=0)return null;
