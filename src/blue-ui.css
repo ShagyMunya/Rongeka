@@ -229,3 +229,7 @@ main section.premium-dashboard,main section.payment-inbox{background:transparent
 .app-shell .mobile-tabs button.selected[data-nav=coach] svg{fill:var(--accent);stroke:var(--accent)}
 @media(max-width:800px){.app-shell .app-footer{flex-basis:61px;min-height:61px}.app-footer .approved-footer-badge{max-height:57px;width:min(100%,270px)}.app-shell.mobile-more .sidebar{bottom:calc(112px + env(safe-area-inset-bottom,0px))}.premium-dashboard .premium-balance{padding:15px 17px}.premium-dashboard .premium-balance strong{font-size:32px}.premium-dashboard .weekly-chart{max-height:145px}.premium-dashboard .dash-card{padding:11px 13px}}
 @media(max-height:480px){.app-shell.coach-active .app-footer{display:none}.app-shell.coach-active.mobile-more .sidebar{bottom:calc(51px + env(safe-area-inset-bottom,0px))}}
+
+.payment-pending-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px}
+.payment-pending-head h3{margin:0;font-size:17px;font-weight:750}
+.payment-inbox .payment-pending-head button{padding:6px 0;background:transparent!important;color:var(--accent)!important;font-size:12px;font-weight:650}
