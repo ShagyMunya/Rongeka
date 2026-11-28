@@ -16,8 +16,8 @@ try{
  {name:'Payment',type:'Income',amount:100,date:'2026-11-12'},
  {name:'Payment',type:'Income',amount:100,date:'2026-11-05'}],
  paymentInbox:[{id:'test1',source:'EcoCash',type:'Income',description:'Payment received',currency:'USD',amount:100,date:day,reference:'DEMO123'},{id:'test2',source:'Bank payment',type:'Income',description:'Payment received',currency:'USD',amount:75,date:day,reference:'DEMO456'},{id:'test3',source:'Mobile money',type:'Expense',description:'Payment sent',currency:'USD',amount:20,date:day,reference:'DEMO789'}],paymentSeen:[]}));
- localStorage.setItem('rongeka-coach-chats-v1',JSON.stringify({active:'preview',threads:[{id:'preview',name:'Rongeka Coach',created:day+'T09:38:00',archived:false,pinned:false,messages:[
- {id:'m1',role:'assistant',text:'Hi! I’m your Rongeka Coach. I can help you make better money decisions, stay on budget, and reach your goals. What would you like to do today?',time:day+'T09:38:00'},
+ localStorage.setItem('rongeka-coach-chats-v1',JSON.stringify({active:'preview',threads:[{id:'preview',name:'AI Help',created:day+'T09:38:00',archived:false,pinned:false,messages:[
+ {id:'m1',role:'assistant',text:'Hi! I’m your Rongeka AI assistant. I can help you make better money decisions, stay on budget, and reach your goals. What would you like to do today?',time:day+'T09:38:00'},
  {id:'m2',role:'user',text:'What should I do with my next '+String.fromCharCode(36)+'100?',time:day+'T09:39:00'},
  {id:'m3',role:'assistant',text:'Protect your '+String.fromCharCode(36)+'200 essentials first, then allocate the remaining cash to your next goal.\n\n✓ Keep your '+String.fromCharCode(36)+'200 for essentials (e.g., food, transport, bills).\n✓ Use the next '+String.fromCharCode(36)+'100 to move your goal forward.\n✓ Stay consistent, even with small amounts — it adds up.',time:day+'T09:40:00'}]}]}));
  });
@@ -39,6 +39,8 @@ try{
  assert.equal(await page.locator('.payment-detail').first().evaluate(x=>x.open),true);
  await page.locator('.mobile-tabs [data-nav=coach]').click();
  await page.locator('.wa-room').waitFor({state:'visible'});
+ assert.equal(await page.locator('.mobile-tabs [data-nav=coach]').innerText(),'AI Help');
+ assert.equal(await page.locator('.wa-room-name b').innerText(),'AI Help');
  await page.screenshot({path:'mobile-screenshots/coach.png'});
  await page.setViewportSize({width:1440,height:850});
  await page.locator('.mobile-tabs [data-nav=overview]').click();
