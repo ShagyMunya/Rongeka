@@ -1,0 +1,39 @@
+name: Android capture prototype
+on:
+  push:
+    branches: [development]
+    paths:
+      - 'native/android/**'
+      - 'src/**'
+      - 'package.json'
+      - 'index.html'
+      - '.github/workflows/android-capture.yml'
+  workflow_dispatch:
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+      - run: npm install
+      - run: npm test
+      - run: npm run build -- --base=./
+      - run: |
+          mkdir -p native/android/app/src/main/assets
+          cp -r dist/. native/android/app/src/main/assets/
+          yes | sdkmanager --licenses >/dev/null || true
+          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - run: gradle -p native/android assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rongeka-android-debug
+          path: native/android/app/build/outputs/apk/debug/app-debug.apk
