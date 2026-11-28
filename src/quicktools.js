@@ -1,0 +1,14 @@
+export function searchRecords(s,q,workspace={}){
+ const rows=[...s.expenses.map(x=>({page:'budget',title:x.name,kind:'Budget category'})),...s.goals.map(x=>({page:'goals',title:x.name,kind:'Savings goal'})),...s.tasks.map(x=>({page:'tasks',title:x.name,kind:'Task'})),...s.transactions.map(x=>({page:'transactions',title:x.name,kind:x.type+' transaction',meta:x.category||''})),...(workspace.projects||[]).flatMap(p=>[{page:'projects',title:p.name,kind:'Project'},...(p.tasks||[]).map(t=>({page:'projects',title:t.name,kind:'Project task',meta:p.name}))]),...(workspace.habits||[]).map(x=>({page:'habits',title:x.name,kind:'Habit'})),...(workspace.ledger||[]).map(x=>({page:'business',title:x.name,kind:'Business entry'}))];
+ const term=q.trim().toLowerCase();return term?rows.filter(x=>[x.title,x.kind,x.meta].join(' ').toLowerCase().includes(term)).slice(0,30):[];
+}
+export function mountQuickTools(root,s){
+ const bar=root.querySelector('.topbar'),search=document.createElement('button'),privacy=document.createElement('button'),dialog=document.createElement('dialog');search.className=privacy.className='quick-toggle';search.type=privacy.type='button';search.textContent='⌕ Search';privacy.textContent='Hide overview';dialog.className='quick-search';dialog.innerHTML='<div class="notify-head"><b>Search records</b><button type="button" data-close>Close</button></div><input type="search" placeholder="Find transactions, goals, tasks…" aria-label="Search all records"><div class="quick-results" aria-live="polite"></div>';
+ bar.append(search,privacy);root.append(dialog);
+ const field=dialog.querySelector('input'),results=dialog.querySelector('.quick-results');
+ let workspace={};try{workspace=JSON.parse(localStorage.getItem('rongeka-workspace-v1'))||{}}catch{}
+ function draw(){results.replaceChildren();const matches=searchRecords(s,field.value,workspace);if(!matches.length){results.textContent=field.value.trim()?'No matching records.':'Search your local financial records.';return}for(const m of matches){const b=document.createElement('button');b.type='button';const title=document.createElement('b'),desc=document.createElement('small');title.textContent=m.title;desc.textContent=m.kind+(m.meta?' · '+m.meta:'');b.append(title,desc);b.onclick=()=>{dialog.close();root.querySelector('.nav-item[data-nav="'+m.page+'"]')?.click()};results.append(b)}}
+ field.oninput=draw;dialog.querySelector('[data-close]').onclick=()=>dialog.close();search.onclick=()=>{draw();dialog.showModal();field.focus()};
+ const setHidden=hidden=>{document.documentElement.dataset.hideOverview=String(hidden);privacy.textContent=hidden?'Show overview':'Hide overview';privacy.setAttribute('aria-pressed',String(hidden))};setHidden(sessionStorage.getItem('rongeka-hide-overview')==='true');
+ privacy.onclick=()=>{const hidden=document.documentElement.dataset.hideOverview!=='true';sessionStorage.setItem('rongeka-hide-overview',String(hidden));setHidden(hidden)};
+}
