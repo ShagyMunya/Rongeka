@@ -11,7 +11,7 @@ export function mutateFinance(s,collection,index,values){
  let record=null;
  if(values!==null){
   const n=name(values.name);
-  if(collection==='expenses'){if(rows.some((r,i)=>i!==index&&r.name.trim().toLowerCase()===n.toLowerCase()))throw Error('A budget category with this name already exists');record={...old,name:n,amount:amount(values.amount)};if(old&&old.name!==n)for(const t of next.transactions){if((t.category||t.name).trim().toLowerCase()===old.name.trim().toLowerCase())t.category=n}}
+  if(collection==='expenses'){if(rows.some((r,i)=>i!==index&&r.name.trim().toLowerCase()===n.toLowerCase()))throw Error('A budget category with this name already exists');record={...old,name:n,amount:amount(values.amount)};if(old&&old.name!==n)for(const t of next.transactions){if(String(t.category||t.name).trim().toLowerCase()===old.name.trim().toLowerCase())t.category=n}}
   if(collection==='goals'){const target=amount(values.target,.01),saved=amount(values.saved??old?.saved??0);if(saved>target)throw Error('Saved amount cannot exceed goal target');record={...old,name:n,target,saved}}
   if(collection==='tasks')record={...old,name:n,date:dateValue(values.date),done:values.done===true||values.done==='true'||values.done==='on'};
   if(collection==='transactions'){if(!['Income','Expense'].includes(values.type))throw Error('Select income or expense');const date=dateValue(values.date);if(date>localDate())throw Error('Transaction date cannot be in the future');record={...old,name:n,type:values.type,category:String(values.category??''),date,amount:amount(values.amount,.01)}}
@@ -19,7 +19,7 @@ export function mutateFinance(s,collection,index,values){
  if(collection==='transactions')next.cash=decimal(cents(next.cash)-signed(old)+signed(record));
  if(values===null){if(index===null)throw Error('Record not found');rows.splice(index,1)}else if(index===null){collection==='transactions'?rows.unshift(record):rows.push(record)}else rows[index]=record;
  const reserved=next.goals.reduce((sum,g)=>sum+cents(g.saved),0);
- if(cents(next.cash)<reserved||cents(next.cash)<0)throw Error('Change would leave insufficient cash for existing savings allocations. Adjust allocations or cash first.');
+ if(!Number.isSafeInteger(cents(next.cash))||cents(next.cash)<reserved||cents(next.cash)<0)throw Error('Change would leave insufficient cash for existing savings allocations. Adjust allocations or cash first.');
  return next;
 }
 export function editDialog({title,fields,values={},onSave}){
