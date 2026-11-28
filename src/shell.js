@@ -4,6 +4,7 @@ const pages=[
 ['budget','Budget','Plan your monthly spending','M3 5h18v14H3z M3 10h18 M7 15h3'],
 ['goals','Savings goals','Make progress toward what matters','M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20 M12 6a6 6 0 1 0 0 12 6 6 0 0 0 0-12 M12 10v4'],
 ['tasks','Tasks & reminders','Stay on top of your day','M5 3h14v18H5z M8 8l2 2 4-4 M8 15h7'],
+['inbox','Transaction inbox','Capture digital payments and cash','M3 4h18v16H3z M3 13h5l2 3h4l2-3h5'],
 ['transactions','Transactions','Track money in and out','M3 7h17l-4-4 M21 17H4l4 4'],
 ['projects','Projects','Plan tasks and milestones','M3 5h7l2 2h9v13H3z M7 11h10 M7 15h7'],
 ['habits','Daily habits','Build a consistent routine','M12 3v3 M12 18v3 M3 12h3 M18 12h3 M5 5l2 2 M17 17l2 2 M5 19l2-2 M17 7l2-2 M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8'],
