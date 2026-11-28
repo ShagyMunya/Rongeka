@@ -1,0 +1,9 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {parsePayment,queuePayment,approvePayment,recordCash} from '../src/payment-inbox.js';
+const state={currency:'USD',cash:300,income:400,expenses:[],goals:[],tasks:[],transactions:[],paymentInbox:[],paymentSeen:[]};
+const options={source:'Test provider',date:'2025-01-01'};
+test('detect incoming confirmed payment and exclude balance from amount',()=>{const p=parsePayment('You have received USD 100.00. Transaction reference: ABC123456. Available balance USD 420.00',options);assert.equal(p.amount,100);assert.equal(p.type,'Income');assert.equal(p.currency,'USD');assert.equal(p.reference,'ABC123456')});
+test('exclude failed, pending and security messages and uncertain amounts',()=>{for(const message of ['Payment failed USD 100','Pending deposit USD 100','OTP 123456 for payment USD 100','You received USD 100 and USD 200'])assert.equal(parsePayment(message,options),null)});
+test('review before posting and block duplicate references',()=>{const p=parsePayment('Received USD 100. Ref ABC123456',options);let s=queuePayment(state,p);assert.equal(s.cash,300);assert.throws(()=>queuePayment(s,p),/already been imported/);s=approvePayment(s,s.paymentInbox[0].id,{name:'Payment',type:'Income',amount:100,date:p.date,currency:'USD'});assert.equal(s.cash,400);assert.equal(s.paymentInbox.length,0);assert.throws(()=>queuePayment(s,p),/already been imported/)});
+test('unknown currency cannot silently post as USD and cash uses same ledger',()=>{const p=parsePayment('Received $50',options);assert.equal(p.currency,'');const s=queuePayment(state,p);assert.throws(()=>approvePayment(s,s.paymentInbox[0].id,{name:'Payment',type:'Income',amount:50,date:p.date,currency:''}),/Currency differs/);const n=recordCash(s,{name:'Cash payment',type:'Income',amount:50,date:p.date});assert.equal(n.cash,350);assert.equal(n.transactions[0].method,'Cash')});
