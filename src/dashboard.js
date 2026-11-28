@@ -15,7 +15,7 @@ function chart(series,days,money,limit,forecast=false){
  return '<svg viewBox="0 0 '+w+' '+h+'" class="dash-chart" role="img" aria-label="'+(forecast?'Six month cumulative planned income and expenses':'Actual month-to-date income and expenses')+'">'+grid+ticks+fill+(limit?'<line x1="'+l+'" x2="'+(w-r)+'" y1="'+y(limit)+'" y2="'+y(limit)+'" stroke="#9ca3af" stroke-dasharray="5 5"/>':'')+path('income','var(--accent)')+path('expense','#d97706')+'</svg>';
 }
 export function mountDashboard(panel,s,now=new Date()){
- const a=summarize(s,now),money=n=>(s.currency==='USD'?'(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}),bar=(v,b,status)=>'<div class="dash-track"><i class="'+status+'" style="width:'+ratio(v,b)+'%"></i></div>',remaining=a.budget-a.spent;
+ const a=summarize(s,now),money=n=>(s.currency==='USD'?String.fromCharCode(36):esc(s.currency)+' ')+Number(n).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}),bar=(v,b,status)=>'<div class="dash-track"><i class="'+status+'" style="width:'+ratio(v,b)+'%"></i></div>',remaining=a.budget-a.spent;
  const rec=recommendations(s,now).sort((a,b)=>({red:0,orange:1,green:2,neutral:3}[a.level]-({red:0,orange:1,green:2,neutral:3}[b.level]))).slice(0,2);
  const cards=[['Available cash',s.cash,'wallet','Unallocated: '+money(s.cash-a.saved)],['Income received',a.received,'up','Expected: '+money(s.expectedIncome||0)],['Spent this month',a.spent,'down','Budget: '+money(a.budget)],['Total savings',a.saved,'target','Target: '+money(a.target)]];
  const month=now.toLocaleDateString(undefined,{month:'long',year:'numeric'});
