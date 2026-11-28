@@ -1,0 +1,27 @@
+const pages=[
+['overview','Overview','Your money at a glance','M3 11 12 3l9 8v10h-6v-7H9v7H3z'],
+['budget','Budget','Plan your monthly spending','M3 5h18v14H3z M3 10h18 M7 15h3'],
+['goals','Savings goals','Make progress toward what matters','M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20 M12 6a6 6 0 1 0 0 12 6 6 0 0 0 0-12 M12 10v4'],
+['tasks','Tasks & reminders','Stay on top of your day','M5 3h14v18H5z M8 8l2 2 4-4 M8 15h7'],
+['transactions','Transactions','Track money in and out','M3 7h17l-4-4 M21 17H4l4 4'],
+['projects','Projects','Plan tasks and milestones','M3 5h7l2 2h9v13H3z M7 11h10 M7 15h7'],
+['habits','Daily habits','Build a consistent routine','M12 3v3 M12 18v3 M3 12h3 M18 12h3 M5 5l2 2 M17 17l2 2 M5 19l2-2 M17 7l2-2 M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8'],
+['business','Business','Manage your business ledger','M3 7h18v14H3z M8 7V3h8v4 M3 12h18 M10 12v3h4v-3'],
+['settings','Settings & backup','Keep your information safe','M12 3v3 M12 18v3 M3 12h3 M18 12h3 M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10']
+];
+let active='overview', mobileOpen=false;
+const icon=(d)=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>';
+export function mountShell(root){
+ const main=root.querySelector('main'),sections=[...main.children],workspace=sections[6];
+ const ids=['overview','budget','goals','tasks','transactions','settings'];
+ sections.slice(0,6).forEach((s,i)=>s.dataset.page=ids[i]);
+ const header=root.querySelector('header');header.remove();
+ const shell=document.createElement('div');shell.className='app-shell';
+ shell.innerHTML='<aside class="rail"><div class="brand-mark">R</div><div class="rail-links">'+pages.map(([id,label,,d])=>'<button class="rail-button" data-nav="'+id+'" title="'+label+'" aria-label="'+label+'">'+icon(d)+'</button>').join('')+'</div><span class="local-dot" title="Local mode"></span></aside><aside class="sidebar"><div class="sidebar-head"><h1>Rongeka</h1><p>Get organized. Get ahead.</p></div><div class="search-wrap">'+icon('M11 3a8 8 0 1 0 0 16 8 8 0 0 0 0-16 M17 17l4 4')+'<input type="search" placeholder="Search workspace" aria-label="Search workspace"></div><div class="nav-heading">YOUR WORKSPACE</div><nav>'+pages.map(([id,label,desc,d])=>'<button class="nav-item" data-nav="'+id+'"><span class="nav-avatar">'+icon(d)+'</span><span class="nav-copy"><b>'+label+'</b><small>'+desc+'</small></span></button>').join('')+'</nav><div class="sidebar-foot"><span class="local-dot"></span> Local workspace <small>Stored on this device</small></div></aside><div class="content"><div class="topbar"><button class="back-nav" aria-label="Back to navigation">‹</button><span class="top-avatar"></span><div><b id="page-title"></b><small id="page-subtitle"></small></div><span class="offline-pill">● Local mode</span></div><div class="content-scroll"></div></div>';
+ root.append(shell);shell.querySelector('.content-scroll').append(main);
+ function show(id){active=id;const page=pages.find(p=>p[0]===id);const local=['projects','habits','business'].includes(id);sections.slice(0,6).forEach(s=>s.hidden=s.dataset.page!==id);workspace.hidden=!local;workspace.dataset.active=id;workspace.querySelectorAll('[data-workspace-page]').forEach(s=>s.hidden=s.dataset.workspacePage!==id);shell.querySelectorAll('[data-nav]').forEach(b=>{const on=b.dataset.nav===id;b.classList.toggle('selected',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});shell.querySelector('#page-title').textContent=page[1];shell.querySelector('#page-subtitle').textContent=page[2];shell.querySelector('.top-avatar').innerHTML=icon(page[3]);shell.classList.toggle('mobile-content',mobileOpen)}
+ shell.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>{mobileOpen=true;show(b.dataset.nav);shell.querySelector('.content-scroll').scrollTop=0});
+ shell.querySelector('.back-nav').onclick=()=>{mobileOpen=false;shell.classList.remove('mobile-content')};
+ shell.querySelector('input[type=search]').oninput=ev=>{const q=ev.target.value.toLowerCase();shell.querySelectorAll('.nav-item').forEach(b=>b.hidden=!b.textContent.toLowerCase().includes(q))};
+ show(active);
+}
