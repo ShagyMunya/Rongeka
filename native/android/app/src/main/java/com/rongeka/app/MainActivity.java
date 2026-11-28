@@ -11,9 +11,14 @@ import androidx.webkit.WebViewAssetLoader;
 import org.json.*;
 public class MainActivity extends Activity {
  private WebView web;
+ private ValueCallback<android.net.Uri[]> fileCallback;
+ private static final int PICK_FILE=781;
  @Override public void onCreate(Bundle state){super.onCreate(state);
   web=new WebView(this);setContentView(web);WebSettings settings=web.getSettings();settings.setJavaScriptEnabled(true);settings.setDomStorageEnabled(true);settings.setAllowFileAccess(false);settings.setAllowContentAccess(false);settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
   WebViewAssetLoader loader=new WebViewAssetLoader.Builder().addPathHandler("/assets/",new WebViewAssetLoader.AssetsPathHandler(this)).build();
+  web.setWebChromeClient(new WebChromeClient(){
+   @Override public boolean onShowFileChooser(WebView view,ValueCallback<android.net.Uri[]> callback,FileChooserParams params){if(fileCallback!=null)fileCallback.onReceiveValue(null);fileCallback=callback;try{startActivityForResult(params.createIntent(),PICK_FILE);return true;}catch(Exception e){fileCallback.onReceiveValue(null);fileCallback=null;return false;}}
+  });
   web.setWebViewClient(new WebViewClient(){
    @Override public WebResourceResponse shouldInterceptRequest(WebView view,WebResourceRequest req){WebResourceResponse response=loader.shouldInterceptRequest(req.getUrl());if(response!=null)return response;return new WebResourceResponse("text/plain","UTF-8",new java.io.ByteArrayInputStream(new byte[0]));}
    @Override public boolean shouldOverrideUrlLoading(WebView view,WebResourceRequest request){return !("https".equals(request.getUrl().getScheme())&&"appassets.androidplatform.net".equals(request.getUrl().getHost())&&request.getUrl().getPath().startsWith("/assets/"));}
@@ -27,5 +32,6 @@ public class MainActivity extends Activity {
   @JavascriptInterface public boolean acknowledge(String ids){return CaptureStore.acknowledge(MainActivity.this,ids);}
   @JavascriptInterface public void clearPending(){CaptureStore.clear(MainActivity.this);}
  }
+ @Override protected void onActivityResult(int request,int result,Intent data){super.onActivityResult(request,result,data);if(request==PICK_FILE&&fileCallback!=null){fileCallback.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(result,data));fileCallback=null;}}
  @Override protected void onResume(){super.onResume();if(web!=null)web.evaluateJavascript("window.dispatchEvent(new Event('rongeka-native-resume'))",null);}
 }
