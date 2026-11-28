@@ -1,0 +1,2 @@
+# Rongeka development build
+Run npm install, npm test, npm run dev. This local-first web foundation is not a production release. No real user data belongs in this public repository. Next: secure backend, authentication, sync, native builds, notification scheduling, dependency-aware project export, accessibility and security testing, store review.
