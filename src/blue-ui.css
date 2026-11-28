@@ -204,3 +204,28 @@ main section.premium-dashboard,main section.payment-inbox{background:transparent
 @media(min-width:801px){.app-shell[data-active-page=overview] .content-scroll main{max-width:560px;padding-top:12px}.premium-dashboard .dash-grid{display:flex;flex-direction:column;gap:12px}.premium-dashboard .dash-chart{max-height:180px}.app-shell[data-active-page=overview] .topbar{padding-inline:max(20px,calc((100vw - 520px)/2))}}
 @media(max-width:800px){.app-shell .app-footer{flex-basis:52px;min-height:52px;padding:3px 8px}.app-footer .powered-by{min-height:44px;padding:2px 14px;gap:9px;border-radius:17px 8px 17px 8px}.app-footer .powered-label{font-size:11px}.app-footer .powered-divider{height:25px}.app-footer .powered-by img{width:110px;height:38px}.app-shell.mobile-more .sidebar{bottom:calc(103px + env(safe-area-inset-bottom,0px))}}
 @media(max-height:480px){.app-shell.coach-active .app-footer{display:none}.app-shell.coach-active.mobile-more .sidebar{bottom:calc(51px + env(safe-area-inset-bottom,0px))}}
+
+/* Final reference artwork and proportions — no redrawing or recoloring of badge. */
+.app-shell .app-footer{flex:0 0 66px;min-height:66px;padding:2px 12px;background:var(--canvas)}
+.app-footer .approved-footer-badge{display:block;width:min(100%,280px);height:auto;max-height:62px;object-fit:contain;filter:none;box-shadow:none;background:transparent}
+.app-shell.mobile-more .sidebar{bottom:calc(121px + env(safe-area-inset-bottom,0px))}
+.premium-dashboard .premium-balance{min-height:0;padding:17px 20px}
+.premium-dashboard .premium-balance strong{font-size:34px;margin:5px 0 14px}
+.premium-dashboard .premium-balance-bottom{gap:4px 14px}
+.premium-dashboard .balance-unallocated{font-size:10px;margin-top:2px}
+.premium-dashboard .dash-card-head{margin-bottom:0}
+.premium-dashboard .dash-card-head h3{font-size:15px}
+.premium-dashboard .weekly-chart{display:block;width:100%;height:auto;max-height:160px;margin:3px 0}
+.premium-dashboard .weekly-chart text{font-size:10px;fill:var(--text-theme)}
+.premium-dashboard .premium-budget .dash-link{font-size:11px;padding:0;margin:0}
+.premium-dashboard .premium-budget .dash-amount-row{margin:0}
+.premium-dashboard .premium-budget .dash-note{margin:3px 0}
+.premium-dashboard .dash-quick button{background:linear-gradient(180deg,#0875f9,#063bbb)!important}
+.premium-dashboard .dash-quick button:last-child{background:#dceaff!important;color:#0644c7!important}
+:root[data-theme=dark] .premium-dashboard .dash-quick button:last-child{background:var(--accent-soft)!important;color:var(--accent)!important}
+.payment-inbox .payment-recent .payment-row:first-child button{background:transparent!important;color:var(--accent)!important;font-weight:650}
+.app-shell .mobile-tabs button[data-nav=budget] svg{stroke-width:3;stroke-linecap:round}
+.app-shell .mobile-tabs button.selected[data-nav=overview] svg{fill:var(--accent);stroke:var(--accent)}
+.app-shell .mobile-tabs button.selected[data-nav=coach] svg{fill:var(--accent);stroke:var(--accent)}
+@media(max-width:800px){.app-shell .app-footer{flex-basis:61px;min-height:61px}.app-footer .approved-footer-badge{max-height:57px;width:min(100%,270px)}.app-shell.mobile-more .sidebar{bottom:calc(112px + env(safe-area-inset-bottom,0px))}.premium-dashboard .premium-balance{padding:15px 17px}.premium-dashboard .premium-balance strong{font-size:32px}.premium-dashboard .weekly-chart{max-height:145px}.premium-dashboard .dash-card{padding:11px 13px}}
+@media(max-height:480px){.app-shell.coach-active .app-footer{display:none}.app-shell.coach-active.mobile-more .sidebar{bottom:calc(51px + env(safe-area-inset-bottom,0px))}}
