@@ -3,3 +3,5 @@ test('preferences reject unknown values and duplicate favorites',()=>{const p=no
 const s={currency:'USD',cash:100,income:100,expectedIncome:20,expenses:[{name:'Rent',amount:200}],goals:[],tasks:[{name:'Pay rent',date:'2026-11-01',done:false}],transactions:[]};
 test('search finds financial and project records',()=>{assert.equal(searchRecords(s,'rent').length,2);assert.equal(searchRecords(s,'roof',{projects:[{name:'Home',tasks:[{name:'Roof'}]}]})[0].page,'projects')});
 test('alerts include overdue tasks and projected shortfall',()=>{const a=alertsFor(s,new Date(2026,10,28));assert.ok(a.some(x=>x.title==='Task overdue'));assert.ok(a.some(x=>x.title==='Planned income shortfall'));assert.ok(a.some(x=>x.title==='Expected payment'))});
+
+test('legacy green preferences migrate to official blue',()=>{assert.equal(normalizePreferences({accent:'forest',theme:'dark'}).accent,'ocean');assert.equal(normalizePreferences({accent:'emerald'}).accent,'ocean')});
