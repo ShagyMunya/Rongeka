@@ -1,5 +1,5 @@
-const KEY='rongeka-preferences-v2';
-const defaults={theme:'system',accent:'ocean',wallpaper:'plain',density:'comfortable',textSize:'standard',name:'',pinned:[]};
+const KEY='rongeka-preferences-v3';
+const defaults={theme:'light',accent:'ocean',wallpaper:'plain',density:'comfortable',textSize:'standard',name:'',pinned:[]};
 const choices={theme:['system','light','dark'],accent:['ocean'],wallpaper:['plain','dots','grid'],density:['comfortable','compact'],textSize:['standard','large']};
 const pages=['overview','budget','goals','tasks','transactions','inbox','projects','habits','business','coach'];
 export function normalizePreferences(raw={}){
@@ -8,7 +8,7 @@ export function normalizePreferences(raw={}){
  if(Array.isArray(raw?.pinned))p.pinned=[...new Set(raw.pinned.filter(x=>pages.includes(x)))];
  return p;
 }
-export function readPreferences(){try{const current=localStorage.getItem(KEY);if(current)return normalizePreferences(JSON.parse(current));const legacy=JSON.parse(localStorage.getItem('rongeka-preferences-v1'));return normalizePreferences({...legacy,accent:'ocean'})}catch{return normalizePreferences()}}
+export function readPreferences(){try{const current=localStorage.getItem(KEY);if(current)return normalizePreferences(JSON.parse(current));const legacy=JSON.parse(localStorage.getItem('rongeka-preferences-v2')||localStorage.getItem('rongeka-preferences-v1'));return normalizePreferences({...legacy,theme:legacy?.theme==='dark'?'dark':'light',accent:'ocean'})}catch{return normalizePreferences()}}
 export function applyPreferences(p=readPreferences()){
  const root=document.documentElement;root.dataset.theme=p.theme==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):p.theme;
  for(const key of ['accent','wallpaper','density','textSize'])root.dataset[key]=p[key];
