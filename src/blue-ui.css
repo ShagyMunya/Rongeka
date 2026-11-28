@@ -92,3 +92,7 @@ main button:not([data-del]):not([data-remove]):not([data-edit]):not([data-chart]
  .wa-room-head{padding:8px 10px}
 }
 [hidden]{display:none!important}
+
+/* ShagyTech signature — no background plate or white border. */
+.powered-by img,.sidebar-foot .powered-by img,.brand-splash>.powered-by img{background:transparent!important;border:0;border-radius:0;padding:0;box-shadow:none;object-fit:contain}
+:root[data-theme=dark] .powered-by img{filter:brightness(1.4) drop-shadow(0 0 5px #4a91ff35)}
