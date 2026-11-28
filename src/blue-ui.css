@@ -96,3 +96,10 @@ main button:not([data-del]):not([data-remove]):not([data-edit]):not([data-chart]
 /* ShagyTech signature — no background plate or white border. */
 .powered-by img,.sidebar-foot .powered-by img,.brand-splash>.powered-by img{background:transparent!important;border:0;border-radius:0;padding:0;box-shadow:none;object-fit:contain}
 :root[data-theme=dark] .powered-by img{filter:brightness(1.4) drop-shadow(0 0 5px #4a91ff35)}
+
+/* Shared developer footer, separate from the primary tab bar. */
+.app-shell .app-footer{flex:0 0 36px;min-height:36px;display:flex;align-items:center;justify-content:center;background:var(--panel);border-top:1px solid var(--line-theme);z-index:31}
+.app-footer .powered-by{padding:0;gap:7px;line-height:1;font-size:10px;color:var(--secondary-theme)}
+.app-footer .powered-by img{width:74px;height:28px;object-fit:contain;background:transparent}
+.app-shell.mobile-more .sidebar{bottom:calc(99px + env(safe-area-inset-bottom,0px))}
+@media(max-height:480px){.app-shell.coach-active .app-footer{display:none}.app-shell.coach-active.mobile-more .sidebar{bottom:calc(63px + env(safe-area-inset-bottom,0px))}}
