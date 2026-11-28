@@ -1,0 +1,94 @@
+/* Official Rongeka interface. This stylesheet follows all legacy rules. */
+:root{--ink:var(--text-theme);--muted:var(--secondary-theme);--surface:var(--panel);--line:var(--line-theme);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text-theme);background:var(--canvas)}
+:root[data-accent=ocean]{--green:#075eea}
+body{color:var(--text-theme);background:var(--canvas)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+progress,input[type=checkbox]{accent-color:var(--accent)}
+.app-shell,.app-shell.coach-active{display:flex;flex-direction:column;height:100dvh;position:relative;background:var(--canvas);padding-top:env(safe-area-inset-top,0px)}
+.app-shell .rail,.app-shell .sidebar,.app-shell.mobile-content .sidebar{display:none}
+.app-shell .content,.app-shell.mobile-content .content{display:flex;flex:1;width:100%;min-height:0;background:var(--canvas)}
+.app-shell .content-scroll{min-height:0}
+.app-shell .topbar{min-height:64px;padding:12px max(20px,calc((100vw - 1050px)/2));gap:10px;flex-wrap:nowrap;background:var(--panel);border-color:var(--line-theme)}
+.app-shell .topbar .back-nav,.app-shell .topbar .offline-pill,.app-shell .topbar small{display:none}
+.app-shell .topbar #page-title{font-size:22px;letter-spacing:-.7px;color:var(--text-theme)}
+.app-shell .topbar .top-avatar{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--accent-soft);color:var(--accent)}
+.app-shell[data-active-page=overview] .topbar .top-avatar{background:transparent}
+.app-shell .topbar .top-avatar svg{width:28px;height:28px}
+.app-shell .topbar .notify-toggle{margin-left:auto;position:relative;background:transparent;border:0;color:var(--text-theme);width:44px;height:44px;display:grid;place-items:center;padding:8px}
+.notify-toggle svg{width:25px;height:25px}.notify-dot{position:absolute;right:7px;top:6px;background:var(--accent);border:2px solid var(--panel);border-radius:50%;width:11px;height:11px}
+.app-shell .notify-panel{right:max(12px,calc((100vw - 1050px)/2));top:100%}
+.app-shell .mobile-tabs{display:flex;flex-shrink:0;justify-content:space-around;align-items:center;gap:0;background:var(--panel);border-top:1px solid var(--line-theme);padding:6px max(4px,calc((100vw - 650px)/2)) calc(7px + env(safe-area-inset-bottom,0px));z-index:31}
+.app-shell .mobile-tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;flex:1;min-width:0;min-height:49px;border:0;background:transparent;color:var(--secondary-theme);font-size:11px;font-weight:600;padding:4px}
+.app-shell .mobile-tabs button svg{width:23px;height:23px}
+.app-shell .mobile-tabs button.selected{color:var(--accent);font-weight:750}
+.app-shell .mobile-tabs button.selected svg{box-shadow:none;background:transparent}
+.app-shell.mobile-more .sidebar{display:flex;position:absolute;z-index:30;top:0;right:0;bottom:calc(63px + env(safe-area-inset-bottom,0px));left:auto;width:min(100%,440px);background:var(--panel);color:var(--text-theme);border-left:1px solid var(--line-theme);box-shadow:-8px 0 35px #10234b19;padding-top:env(safe-area-inset-top,0px)}
+.app-shell.mobile-more .sidebar-head h1{color:var(--text-theme)}
+.app-shell.mobile-more .sidebar-head p,.app-shell.mobile-more .nav-heading,.app-shell.mobile-more .sidebar-foot,.app-shell.mobile-more .sidebar-foot small,.app-shell.mobile-more .powered-by,.app-shell.mobile-more .nav-copy small{color:var(--secondary-theme)}
+.app-shell.mobile-more .sidebar-head .rongeka-mark{color:var(--accent)}
+.app-shell.mobile-more .search-wrap{background:var(--panel-alt);color:var(--secondary-theme)}
+.app-shell.mobile-more .search-wrap input{color:var(--text-theme)}
+.app-shell.mobile-more .nav-item{color:var(--text-theme);min-height:48px}
+.app-shell.mobile-more .nav-item.selected{background:var(--accent-soft);color:var(--accent)}
+.app-shell.mobile-more .nav-item.selected .nav-avatar,.app-shell.mobile-more .nav-item.selected .nav-copy small{color:var(--accent)}
+.app-shell.mobile-more .nav-copy small{display:block}
+.app-shell.mobile-more .sidebar-foot{border-color:var(--line-theme);padding:12px 18px}
+.sidebar-foot .quick-toggle{border:1px solid var(--line-theme);background:var(--panel-alt);color:var(--text-theme);border-radius:8px;padding:8px;margin:0 5px 10px 0;font-size:12px}
+.content-scroll main{max-width:1050px;width:100%;padding:22px 20px}
+main section,main article{background:var(--panel);color:var(--text-theme);border-color:var(--line-theme)}
+main p,main form label{color:var(--secondary-theme)}
+main strong:not(.premium-balance strong){color:var(--text-theme)}
+main form{background:var(--panel-alt)}
+main input:not([type=checkbox]),main select,main textarea{background:var(--panel);color:var(--text-theme);border-color:var(--line-theme)}
+main button:not([data-del]):not([data-remove]):not([data-edit]):not([data-chart]):not(.dash-link):hover{filter:brightness(.96)}
+:root[data-accent=ocean] .dash-card.dash-coach{background:var(--panel);border-color:var(--line-theme)}
+.dash-heading>button{display:none}
+.dash-heading h2{font-size:24px;margin:0 0 5px}
+.dash-heading p{font-size:13px}
+.premium-dashboard{display:flex;flex-direction:column}
+.premium-hero{display:block;margin-bottom:14px}
+.premium-balance{min-height:168px;padding:22px;border-radius:18px}
+:root[data-accent=ocean] .premium-balance{background:linear-gradient(115deg,#08318f,#075eea 70%,#158bff)!important}
+.premium-balance strong{font-size:40px}
+.premium-balance-bottom b{font-size:18px}
+.dash-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.dash-flow,.premium-budget{min-height:0}
+.dash-quick{grid-column:1/-1}
+.premium-side{grid-column:1/-1}
+.dash-kpis{order:3;margin-top:14px}
+.dash-card,.payment-review,.payment-recent{border-radius:16px;box-shadow:0 4px 15px #15336b0b}
+.dash-card-head h3{font-size:16px}
+.dash-category .dash-track i.green{background:var(--accent)}
+.premium-spending .dash-track i.green,.premium-budget .dash-track i.green{background:#16a34a}
+.dash-status.green{color:#14783b;background:#dcf7e4}
+:root[data-theme=dark] .dash-status.green{color:#a0eac0;background:#244b36}
+.payment-review .payment-row strong.income,.payment-recent .payment-row strong.income{color:#15803d}
+.payment-review .payment-row strong.expense,.payment-recent .payment-row strong.expense{color:#dc2626}
+:root[data-theme=dark] .payment-row strong.income{color:#76e0a2}
+:root[data-theme=dark] .payment-row strong.expense{color:#ff9b9b}
+.app-shell.coach-active .topbar{display:none}
+.app-shell.coach-active .content-scroll main{max-width:1050px;padding:0;height:100%}
+:root[data-accent=ocean] .wa-history{background-image:none}
+:root[data-accent=ocean] .wa-message-row.user .wa-bubble{background:#075eea;color:white}
+:root[data-theme=dark][data-accent=ocean] .wa-message-row.user .wa-bubble{background:#1454c2}
+:root[data-accent=ocean] .wa-coach button.wa-send-button{background:#075eea!important;color:white!important}
+:root[data-accent=ocean] .wa-quote{border-color:var(--accent)}
+@media(max-width:800px){
+ .app-shell .topbar{min-height:58px;padding:7px 15px}
+ .content-scroll main{padding:14px 14px 18px}
+ .dash-heading h2{font-size:21px}
+ .premium-balance{min-height:155px;padding:18px}
+ .premium-balance strong{font-size:35px}
+ .premium-balance-bottom b{font-size:16px}
+ .dash-grid{display:flex;flex-direction:column;gap:12px}
+ .dash-card{padding:14px}
+ .dash-flow .dash-chart{height:auto;min-height:110px}
+ .dash-legend{margin:7px 0}
+ .dash-quick button{min-height:45px}
+ .premium-side{display:flex;flex-direction:column}
+ .dash-kpis{margin-top:12px}
+ .app-shell.coach-active:has(.wa-coach.wa-open) .mobile-tabs{display:flex}
+ .app-shell.coach-active:has(.wa-coach.wa-open) .wa-room{min-height:0}
+ .wa-room-head{padding:8px 10px}
+}
+[hidden]{display:none!important}
