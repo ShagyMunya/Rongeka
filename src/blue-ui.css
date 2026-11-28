@@ -183,3 +183,13 @@ main section.premium-dashboard,main section.payment-inbox{background:transparent
  .app-shell .mobile-tabs button{min-height:45px}
 }
 @media(max-height:480px){.app-shell.coach-active.mobile-more .sidebar{bottom:calc(63px + env(safe-area-inset-bottom,0px))}}
+
+.wa-coach-avatar svg{width:23px;height:23px}
+.wa-message-row.assistant{align-items:flex-start;gap:8px}
+.wa-message-row.assistant .wa-coach-avatar{width:30px;height:30px;flex:0 0 30px;border-radius:50%;margin-top:2px;color:white}
+.wa-message-row.assistant .wa-coach-avatar svg{width:19px;height:19px}
+.wa-message-row.assistant .wa-bubble{max-width:calc(100% - 42px)}
+.wa-coach .wa-room-head .wa-avatar{color:white}
+.wa-coach .wa-chat-notice{font-size:11px;background:var(--panel-alt);color:var(--secondary-theme)}
+.wa-coach .wa-mode{font-size:11px;color:var(--secondary-theme)}
+@media(max-width:800px){.wa-coach .wa-room-name b{font-size:15px}.wa-coach .wa-history{padding:12px}.wa-coach .wa-message-text{font-size:14px}.wa-coach .wa-bubble{line-height:1.45}}
